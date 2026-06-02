@@ -101,6 +101,12 @@ body {
   overflow-x: hidden;
 }
 
+main {
+  width: 100%;
+  overflow-x: hidden;
+  position: relative;
+}
+
 img {
   max-width: 100%;
   display: block;
@@ -235,12 +241,29 @@ ul { list-style: none; }
 }
 
 .loader-logo {
+  text-align: center;
+  overflow: hidden;
+}
+
+.loader-title {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 500;
   color: var(--color-gold);
-  letter-spacing: 0.1em;
-  overflow: hidden;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.loader-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.55rem, 1.2vw, 0.75rem);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-top: 0.25rem;
+  opacity: 0.8;
 }
 
 .loader-logo span {
@@ -1404,121 +1427,9 @@ ul { list-style: none; }
 
 /* ── Footer ─────────────────────────────────────────────────── */
 .footer {
-  padding: 5rem 0 3rem 0;
-  background: var(--color-bg-alt);
+  padding: 4rem 0 3rem 0;
+  background: var(--color-bg);
   border-top: 1px solid var(--color-border);
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1.5fr;
-  gap: 4rem;
-  margin-bottom: 4rem;
-}
-
-.footer-badges {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.footer-badge {
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-gold);
-  border: 1px solid var(--color-border);
-  padding: 0.4rem 0.8rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  transition: all var(--transition-base);
-}
-
-.footer-badge:hover {
-  border-color: var(--color-gold);
-  background: rgba(196, 164, 118, 0.05);
-}
-
-.footer-badge svg {
-  flex-shrink: 0;
-}
-
-.footer-col {
-  display: flex;
-  flex-direction: column;
-}
-
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.footer-links a {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  transition: color var(--transition-base);
-}
-
-.footer-links a:hover {
-  color: var(--color-gold);
-  padding-left: 2px;
-}
-
-.footer-contact-item {
-  margin-bottom: 1.25rem;
-}
-
-.footer-contact-item:last-child {
-  margin-bottom: 0;
-}
-
-.footer-contact-label {
-  font-family: var(--font-body);
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--color-gold);
-  margin-bottom: 0.35rem;
-}
-
-.footer-contact-value {
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  font-weight: 300;
-  color: var(--color-text-muted);
-  line-height: 1.6;
-}
-
-.footer-contact-value a {
-  transition: color var(--transition-base);
-}
-
-.footer-contact-value a:hover {
-  color: var(--color-gold);
-}
-
-.footer-bottom {
-  border-top: 1px solid var(--color-border);
-  padding-top: 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.footer-copy,
-.footer-designed {
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  color: var(--color-text-dim);
-  letter-spacing: 0.05em;
 }
 
 /* ── Marquee ────────────────────────────────────────────────── */
@@ -1578,6 +1489,7 @@ ul { list-style: none; }
   width: 120%;
   height: 120%;
   object-fit: cover;
+  max-width: none;
 }
 
 .image-strip-overlay {
@@ -1648,14 +1560,30 @@ ul { list-style: none; }
     z-index: 1010; /* Keep toggle button above sliding menu */
   }
 
+  .hero {
+    padding-bottom: clamp(3.5rem, 6vh, 4.5rem);
+  }
+
   .hero-title {
     font-size: clamp(2.2rem, 8vw, 3.5rem);
   }
 
+  .hero-subtitle {
+    margin-bottom: 2.25rem;
+  }
+
   .hero-actions {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 1rem;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    width: 100%;
+    justify-content: center;
   }
 
   .hero-scroll {
@@ -1742,11 +1670,7 @@ ul { list-style: none; }
     font-size: clamp(1.3rem, 4vw, 2rem);
   }
 
-  .footer .container {
-    flex-direction: column;
-    gap: 1rem;
-    text-align: center;
-  }
+
 
   .marquee-item {
     font-size: clamp(1.5rem, 5vw, 2.5rem);

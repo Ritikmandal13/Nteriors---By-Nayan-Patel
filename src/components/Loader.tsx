@@ -11,11 +11,20 @@ const Loader: FC = () => {
   return (
     <div className={`loader ${hidden ? 'hidden' : ''}`}>
       <div className="loader-logo">
-        {'INSPIRATION'.split('').map((char, i) => (
-          <span key={i} style={{ animationDelay: `${i * 0.05}s` }}>
-            {char}
-          </span>
-        ))}
+        <div className="loader-title">
+          {'INSPIRATION'.split('').map((char, i) => (
+            <span key={i} style={{ animationDelay: `${i * 0.05}s` }}>
+              {char}
+            </span>
+          ))}
+        </div>
+        <div className="loader-subtitle">
+          {'THE DESIGN AVENUE'.split('').map((char, i) => (
+            <span key={i} style={{ animationDelay: `${0.4 + i * 0.03}s` }}>
+              {char === ' ' ? '\u00A0' : char}
+            </span>
+          ))}
+        </div>
       </div>
       <div className="loader-bar" />
     </div>
