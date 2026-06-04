@@ -7,7 +7,7 @@ const Philosophy: FC = () => {
   return (
     <section className="philosophy">
       <div className="container">
-        <div className="philosophy-content reveal" ref={ref}>
+        <div className="philosophy-content" ref={ref}>
           <div className="section-label" style={{ justifyContent: 'center' }}>
             Our Philosophy
           </div>
@@ -20,7 +20,7 @@ const Philosophy: FC = () => {
           <div className="philosophy-author">
             <div className="philosophy-author-line" />
             <div className="philosophy-author-name">
-              Prarthana Nangia, Founder
+              Nayan Patel, Founder
             </div>
             <div className="philosophy-author-line" />
           </div>

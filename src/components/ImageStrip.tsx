@@ -4,7 +4,7 @@ const ImageStrip: FC = () => {
   return (
     <div className="image-strip">
       <img
-        src="/assets/img6.jpg"
+        src="/assets/i1.jpg"
         alt="Panoramic view of luxury interior"
         loading="lazy"
       />

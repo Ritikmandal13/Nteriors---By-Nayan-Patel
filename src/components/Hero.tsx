@@ -5,8 +5,8 @@ const Hero: FC = () => {
     <section className="hero" id="hero">
       <div className="hero-bg">
         <img
-          src="/assets/img4.jpg"
-          alt="Luxury living room by Inspiration The Design Avenue"
+          src="/assets/i4.jpg"
+          alt="Luxury living room by Nteriors - By Nayan Patel"
           loading="eager"
         />
       </div>

@@ -9,12 +9,16 @@ const Contact: FC = () => {
     email: '',
     phone: '',
     subject: '',
+    location: '',
+    budget: '',
+    spaceType: '',
+    timeline: '',
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     setFormState((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -25,14 +29,24 @@ const Contact: FC = () => {
     console.log('Form submitted:', formState);
     setSubmitted(true);
     setTimeout(() => setSubmitted(false), 3000);
-    setFormState({ name: '', email: '', phone: '', subject: '', message: '' });
+    setFormState({
+      name: '',
+      email: '',
+      phone: '',
+      subject: '',
+      location: '',
+      budget: '',
+      spaceType: '',
+      timeline: '',
+      message: '',
+    });
   };
 
   return (
     <section className="contact" id="contact">
       <div className="container">
         <div className="contact-grid">
-          <div className="contact-info reveal" ref={infoRef}>
+          <div className="contact-info" ref={infoRef}>
             <div className="section-label">Get In Touch</div>
             <h2 className="section-title">
               Let's Create<br />
@@ -46,9 +60,9 @@ const Contact: FC = () => {
             <div className="contact-detail">
               <div className="contact-detail-label">Visit Us</div>
               <div className="contact-detail-value">
-                Floor 1, Indian Mutual Fund Building,
+                LIT Rd, Marartoli, Ram Nagar,
                 <br />
-                Mount Road, Sadar, Nagpur, Maharashtra - 440001
+                Nagpur, Maharashtra 440033
               </div>
             </div>
 
@@ -57,17 +71,17 @@ const Contact: FC = () => {
               <div className="contact-detail-value">
                 Monday — Saturday
                 <br />
-                10:00 AM — 7:00 PM
+                10:00 AM — 5:00 PM
               </div>
             </div>
 
             <div className="contact-detail">
               <div className="contact-detail-label">Contact</div>
               <div className="contact-detail-value">
-                <a href="tel:+919890889334">+91 98908 89334</a>
+                <a href="tel:+918999793397">+91 89997 93397</a>
                 <br />
-                <a href="mailto:hello@inspirationdesign.in">
-                  hello@inspirationdesign.in
+                <a href="mailto:hello@nteriors.in">
+                  hello@nteriors.in
                 </a>
               </div>
             </div>
@@ -79,8 +93,8 @@ const Contact: FC = () => {
                 title="Instagram"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <rect x="2" y="2" width="20" height="20" rx="5" />
                   <circle cx="12" cy="12" r="5" />
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
                   <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none" />
                 </svg>
               </a>
@@ -103,7 +117,7 @@ const Contact: FC = () => {
                 </svg>
               </a>
               <a
-                href="https://www.google.com/maps/place/Inspiration+The+Design+Avenue/"
+                href="https://www.google.com/maps/place/Nteriors/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Google Maps"
@@ -117,7 +131,7 @@ const Contact: FC = () => {
             </div>
           </div>
 
-          <div className="reveal" ref={formRef}>
+          <div className="contact-form-container" ref={formRef}>
             <form className="contact-form" onSubmit={handleSubmit} id="contact-form">
               <div className="form-row">
                 <div className="form-group">
@@ -163,6 +177,65 @@ const Contact: FC = () => {
                     onChange={handleChange}
                     id="input-subject"
                   />
+                </div>
+              </div>
+              <div className="form-row">
+                <div className="form-group">
+                  <input
+                    type="text"
+                    name="location"
+                    placeholder="Project Location (City / Area)"
+                    value={formState.location}
+                    onChange={handleChange}
+                    id="input-location"
+                  />
+                </div>
+                <div className="form-group has-select">
+                  <select
+                    name="budget"
+                    value={formState.budget}
+                    onChange={handleChange}
+                    id="select-budget"
+                    required
+                  >
+                    <option value="" disabled hidden>Estimated Budget</option>
+                    <option value="Under ₹10L">Under ₹10 Lakhs</option>
+                    <option value="₹10L - ₹25L">₹10 Lakhs - ₹25 Lakhs</option>
+                    <option value="₹25L - ₹50L">₹25 Lakhs - ₹50 Lakhs</option>
+                    <option value="₹50L+">₹50 Lakhs+</option>
+                  </select>
+                </div>
+              </div>
+              <div className="form-row">
+                <div className="form-group has-select">
+                  <select
+                    name="spaceType"
+                    value={formState.spaceType}
+                    onChange={handleChange}
+                    id="select-spaceType"
+                    required
+                  >
+                    <option value="" disabled hidden>Space Type</option>
+                    <option value="Residential">Residential Design</option>
+                    <option value="Commercial">Commercial Spaces</option>
+                    <option value="Renovation">Renovation / Refurbishment</option>
+                    <option value="Bespoke Furniture">Bespoke Furniture / Decor</option>
+                  </select>
+                </div>
+                <div className="form-group has-select">
+                  <select
+                    name="timeline"
+                    value={formState.timeline}
+                    onChange={handleChange}
+                    id="select-timeline"
+                    required
+                  >
+                    <option value="" disabled hidden>Preferred Timeline</option>
+                    <option value="Immediate">Immediate (Within 1 Month)</option>
+                    <option value="1-3 Months">1 to 3 Months</option>
+                    <option value="3-6 Months">3 to 6 Months</option>
+                    <option value="Planning Stage">Planning Stage / Flexible</option>
+                  </select>
                 </div>
               </div>
               <div className="form-group">

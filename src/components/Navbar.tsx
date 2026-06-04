@@ -23,10 +23,10 @@ const Navbar: FC = () => {
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} id="navbar">
       <div className="container">
         <a href="#" className="nav-brand">
-          <div className="nav-brand-icon">i</div>
+          <img src="/assets/logo.png" alt="Nteriors - By Nayan Patel" className="nav-brand-logo" />
           <div className="nav-brand-text">
-            Inspiration
-            <span>The Design Avenue</span>
+            Nteriors
+            <span>By Nayan Patel</span>
           </div>
         </a>
 

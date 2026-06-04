@@ -10,43 +10,43 @@ interface PortfolioImage {
 
 const portfolioImages: PortfolioImage[] = [
   {
-    src: '/assets/img4.jpg',
+    src: '/assets/i4.jpg',
     alt: 'Modern living room with designer furniture',
-    title: 'The Nangia Residence',
+    title: 'The Patel Residence',
     category: 'Living Room',
   },
   {
-    src: '/assets/img5.jpg',
+    src: '/assets/i5.jpg',
     alt: 'Contemporary luxury apartment',
     title: 'Skyline Penthouse',
     category: 'Penthouse',
   },
   {
-    src: '/assets/img2.jpg',
+    src: '/assets/i2.jpg',
     alt: 'Elegant bedroom interior',
     title: 'Serene Retreat',
     category: 'Bedroom Suite',
   },
   {
-    src: '/assets/img7.jpg',
+    src: '/assets/i7.jpg',
     alt: 'Designer bar and entertainment area',
     title: 'The Aqua Lounge',
     category: 'Entertainment',
   },
   {
-    src: '/assets/img8.jpg',
+    src: '/assets/i8.jpg',
     alt: 'Luxury dining space',
     title: 'Grand Dining Hall',
     category: 'Dining',
   },
   {
-    src: '/assets/img9.jpg',
+    src: '/assets/i9.jpg',
     alt: 'Contemporary office design',
     title: 'Executive Studio',
     category: 'Office',
   },
   {
-    src: '/assets/img10.jpg',
+    src: '/assets/i10.jpg',
     alt: 'Premium bedroom with custom wardrobes',
     title: 'Ivory Suite',
     category: 'Master Bedroom',

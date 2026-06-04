@@ -4,8 +4,8 @@ import { useCountUp } from '../hooks/useCountUp';
 
 const About: FC = () => {
   const sectionRef = useScrollReveal<HTMLElement>({ threshold: 0.1 });
-  const imgRef = useScrollReveal<HTMLDivElement>({ delay: 200 });
   const contentRef = useScrollReveal<HTMLDivElement>({ delay: 400 });
+  const imgRef = useScrollReveal<HTMLDivElement>({ threshold: 0.15 });
 
   const { count: projectCount, ref: statRef1 } = useCountUp(150, 2000);
   const { count: yearCount, ref: statRef2 } = useCountUp(12, 2000);
@@ -15,17 +15,17 @@ const About: FC = () => {
     <section className="about" id="about" ref={sectionRef}>
       <div className="container">
         <div className="about-grid">
-          <div className="about-images reveal" ref={imgRef}>
+          <div className="about-images" ref={imgRef}>
             <div className="about-img-main">
               <img
-                src="/assets/img3.jpg"
-                alt="Luxury living space designed by Inspiration"
+                src="/assets/i3.jpg"
+                alt="Luxury living space designed by Nteriors"
                 loading="lazy"
               />
             </div>
             <div className="about-img-accent">
               <img
-                src="/assets/img6.jpg"
+                src="/assets/i6.jpg"
                 alt="Premium interior details"
                 loading="lazy"
               />
@@ -43,8 +43,8 @@ const About: FC = () => {
               Not Just Interiors
             </h2>
             <p className="about-text">
-              At Inspiration — The Design Avenue, we believe that design transcends aesthetics. 
-              Led by the visionary Prarthana Nangia, our studio in the heart of Nagpur has been 
+              At Nteriors — By Nayan Patel, we believe that design transcends aesthetics. 
+              Led by the visionary Nayan Patel, our studio in the heart of Nagpur has been 
               transforming spaces into living experiences for over a decade.
             </p>
             <p className="about-text">

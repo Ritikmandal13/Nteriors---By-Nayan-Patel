@@ -15,7 +15,7 @@ import { useScrollRevealMultiple } from './hooks/useScrollReveal';
 
 function App() {
   // Global scroll reveal for elements with the .reveal class
-  useScrollRevealMultiple('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+  useScrollRevealMultiple('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-clip');
 
   // Keyboard support for lightbox
   useEffect(() => {
