@@ -625,6 +625,8 @@ ul { list-style: none; }
 .hero-title .line {
   display: block;
   overflow: hidden;
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
 }
 
 .hero-title .line-inner {
